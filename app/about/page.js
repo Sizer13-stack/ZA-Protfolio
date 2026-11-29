@@ -11,6 +11,13 @@ const steps = [
   ["Build one part at a time", "Finish a piece, see it work, then move to the next. There is always something running."],
   ["Check the edges", "Empty states, errors, loading, duplicate clicks. The parts users actually hit."],
 ];
+const skills = [
+  ["Frontend", "JavaScript, React, Next.js, Tailwind CSS, Framer Motion", "This portfolio, Mentor Lagbe, BookNook"],
+  ["Backend", "Node.js, Express, MongoDB", "Mentor Lagbe and BookNook servers"],
+  ["Auth and payments", "BetterAuth, JWT, Stripe", "Mentor Lagbe, BookNook"],
+  ["Design", "Figma", "TaskTap, freelance web design"],
+  ["Product thinking", "Wireframes, user flows", "Raum capstone, Nagorik Sohay"],
+];
 const soft = [
   ["Thinker", "I think a problem through before I touch it, and I like to understand why something works."],
   ["Hardworking", "I keep going until the work is properly done, not just done."],
@@ -71,6 +78,19 @@ export default function About() {
         </Block>
         <Block id="stack" title="Tools">
           <p>{tools.join(", ")}. In projects I have also used {alsoUsed.join(", ")}.</p>
+          <div className="overflow-x-auto">
+            <table id="skills-table" className="mt-2 w-full min-w-[34rem] border-collapse text-left text-[15px]">
+              <caption className="mb-2 text-left text-sm text-muted">Skills at a glance</caption>
+              <thead>
+                <tr className="border-b border-ink"><th scope="col" className="py-2 pr-4 font-medium">Area</th><th scope="col" className="py-2 pr-4 font-medium">Tools</th><th scope="col" className="py-2 font-medium">Where I used them</th></tr>
+              </thead>
+              <tbody>
+                {skills.map(([a, t, w]) => (
+                  <tr key={a} className="border-b border-line align-top"><th scope="row" className="py-3 pr-4 font-medium">{a}</th><td className="py-3 pr-4">{t}</td><td className="py-3 text-muted">{w}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </Block>
         <Block id="interests" title="What I'm interested in">
           <p>UI/UX design, product management, and frontend and full-stack development: turning a user's problem into a working digital product.</p>
